@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://4lkei5bv24vm"]
+
+[ext_resource type="Script" uid="uid://bdeh2736otgqx" path="res://scripts/game_objects/wave_source.gd" id="1_adaxu"]
+[ext_resource type="Texture2D" uid="uid://cvx2qfue1fkdj" path="res://assetes/излучатель.png" id="2_o71pj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ut0ok"]
+size = Vector2(119.5, 102)
+
+[node name="WaveSource" type="Area2D" groups=["fixable", "wave_sources"]]
+script = ExtResource("1_adaxu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visibility_layer = 4
+position = Vector2(-0.124999, -3.125)
+scale = Vector2(0.12025, 0.12025)
+texture = ExtResource("2_o71pj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.25, -2)
+shape = SubResource("RectangleShape2D_ut0ok")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(38, 0)
+target_position = Vector2(1274, 0)
+collision_mask = 2
+
+[node name="Line2D" type="Line2D" parent="RayCast2D"]
+position = Vector2(-38, 0)
+width = 5.0

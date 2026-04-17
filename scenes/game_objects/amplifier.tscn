@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://dg0p0b38rekw6"]
+
+[ext_resource type="Script" uid="uid://dvn56n7nb4ijq" path="res://scripts/game_objects/amplifier.gd" id="1_i8f3v"]
+[ext_resource type="Texture2D" uid="uid://cn3nxm4ss7kqa" path="res://assetes/усилитель.png" id="2_i8f3v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i8f3v"]
+size = Vector2(102, 103)
+
+[sub_resource type="SystemFont" id="SystemFont_i8f3v"]
+font_names = PackedStringArray("Monospace")
+multichannel_signed_distance_field = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_i8f3v"]
+font = SubResource("SystemFont_i8f3v")
+font_color = Color(0.776471, 0.984314, 0.976471, 1)
+
+[node name="Amplifier" type="Area2D" groups=["fixable", "wave_sources"]]
+collision_layer = 2
+script = ExtResource("1_i8f3v")
+
+[node name="Line2D" type="Line2D" parent="."]
+width = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 4
+visibility_layer = 4
+scale = Vector2(0.114, 0.104757)
+texture = ExtResource("2_i8f3v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_i8f3v")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(1200, 0)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="Label" type="Label" parent="."]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 22.0
+offset_bottom = 52.0
+label_settings = SubResource("LabelSettings_i8f3v")
+horizontal_alignment = 1
+vertical_alignment = 1

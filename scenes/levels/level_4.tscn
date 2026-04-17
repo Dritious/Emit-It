@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3 uid="uid://bn0qop2ee7pwh"]
+
+[ext_resource type="Script" uid="uid://c1ldhj35vwbbx" path="res://scripts/level_objects/level_manager.gd" id="1_anwe6"]
+[ext_resource type="PackedScene" uid="uid://dg0p0b38rekw6" path="res://scenes/game_objects/amplifier.tscn" id="1_ogj6a"]
+[ext_resource type="PackedScene" uid="uid://4lkei5bv24vm" path="res://scenes/game_objects/wave_source.tscn" id="1_vmkp1"]
+[ext_resource type="PackedScene" uid="uid://dwju3qkh17yw7" path="res://scenes/game_objects/restriction_zone.tscn" id="2_w6h2s"]
+[ext_resource type="PackedScene" uid="uid://dt5sihl6yo6d4" path="res://scenes/game_objects/receiver.tscn" id="3_w6h2s"]
+
+[sub_resource type="SystemFont" id="SystemFont_anwe6"]
+font_names = PackedStringArray("Monospace")
+multichannel_signed_distance_field = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_rej77"]
+font = SubResource("SystemFont_anwe6")
+font_size = 25
+font_color = Color(0.776471, 0.984314, 0.976471, 1)
+
+[node name="Level4" type="Node2D"]
+script = ExtResource("1_anwe6")
+level_num = 4
+
+[node name="Amplifier" parent="." instance=ExtResource("1_ogj6a")]
+position = Vector2(606, 318)
+
+[node name="WaveSource" parent="." node_paths=PackedStringArray("restriction_area") instance=ExtResource("1_vmkp1")]
+position = Vector2(170, 116)
+restriction_area = NodePath("../RestrictionZone")
+
+[node name="WaveSource2" parent="." node_paths=PackedStringArray("restriction_area") instance=ExtResource("1_vmkp1")]
+position = Vector2(172, 531)
+restriction_area = NodePath("../RestrictionZone")
+
+[node name="RestrictionZone" parent="." instance=ExtResource("2_w6h2s")]
+
+[node name="Receiver" parent="." instance=ExtResource("3_w6h2s")]
+position = Vector2(966, 177)
+activation_amplitude = 40
+
+[node name="Receiver2" parent="." instance=ExtResource("3_w6h2s")]
+position = Vector2(969, 526)
+activation_amplitude = 20
+
+[node name="Label" type="Label" parent="."]
+offset_left = 317.0
+offset_top = 593.0
+offset_right = 893.0
+offset_bottom = 645.0
+text = "Активируйте два приемника одновременно"
+label_settings = SubResource("LabelSettings_rej77")
+horizontal_alignment = 1
+vertical_alignment = 1

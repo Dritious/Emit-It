@@ -1,0 +1,110 @@
+[gd_scene load_steps=12 format=3 uid="uid://5qu8j1mw4gxe"]
+
+[ext_resource type="PackedScene" uid="uid://4lkei5bv24vm" path="res://scenes/game_objects/wave_source.tscn" id="1_44gv1"]
+[ext_resource type="Script" uid="uid://c1ldhj35vwbbx" path="res://scripts/level_objects/level_manager.gd" id="1_ftfob"]
+[ext_resource type="PackedScene" uid="uid://dt5sihl6yo6d4" path="res://scenes/game_objects/receiver.tscn" id="2_0ljxa"]
+[ext_resource type="Script" uid="uid://pnk8ffsck2s2" path="res://scripts/game_objects/filter_zone.gd" id="3_0ljxa"]
+[ext_resource type="PackedScene" uid="uid://dwju3qkh17yw7" path="res://scenes/game_objects/restriction_zone.tscn" id="4_0qepi"]
+[ext_resource type="PackedScene" uid="uid://dg0p0b38rekw6" path="res://scenes/game_objects/amplifier.tscn" id="5_fmg3e"]
+
+[sub_resource type="SystemFont" id="SystemFont_ftfob"]
+font_names = PackedStringArray("Monospace")
+multichannel_signed_distance_field = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_fkk1g"]
+font = SubResource("SystemFont_ftfob")
+font_size = 25
+font_color = Color(0.776471, 0.984314, 0.976471, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44gv1"]
+size = Vector2(335, 113)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftfob"]
+size = Vector2(344, 299.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkk1g"]
+size = Vector2(344, 294.25)
+
+[node name="Level3" type="Node2D"]
+script = ExtResource("1_ftfob")
+level_num = 3
+
+[node name="Label" type="Label" parent="."]
+z_index = 90
+offset_left = 336.0
+offset_top = 560.0
+offset_right = 872.0
+offset_bottom = 648.0
+text = "Помогите волне пройти сквозь зону,
+ в которой она не распространяется"
+label_settings = SubResource("LabelSettings_fkk1g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Walls" type="Node" parent="."]
+
+[node name="FilterZone" type="Area2D" parent="Walls" groups=["filter_zone"]]
+position = Vector2(625, 344)
+collision_layer = 2
+script = ExtResource("3_0ljxa")
+threshold = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/FilterZone"]
+position = Vector2(-25.5, -23.5)
+shape = SubResource("RectangleShape2D_44gv1")
+
+[node name="Wall1" type="StaticBody2D" parent="Walls"]
+collision_layer = 2
+input_pickable = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall1"]
+offset_left = 432.0
+offset_top = -7.0
+offset_right = 776.0
+offset_bottom = 304.0
+mouse_filter = 2
+color = Color(0.529412, 0.101961, 0.180392, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall1"]
+position = Vector2(604, 154.25)
+shape = SubResource("RectangleShape2D_ftfob")
+
+[node name="Wall2" type="StaticBody2D" parent="Walls"]
+collision_layer = 2
+input_pickable = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall2"]
+offset_left = 432.0
+offset_top = 352.0
+offset_right = 776.0
+offset_bottom = 649.0
+mouse_filter = 2
+color = Color(0.529412, 0.101961, 0.180392, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2"]
+position = Vector2(604, 499.125)
+shape = SubResource("RectangleShape2D_fkk1g")
+
+[node name="WaveSource" parent="." node_paths=PackedStringArray("restriction_area") instance=ExtResource("1_44gv1")]
+position = Vector2(202, 325)
+amplitude = 40.0
+restriction_area = NodePath("../RestrictionZone")
+
+[node name="Receiver" parent="." instance=ExtResource("2_0ljxa")]
+position = Vector2(1011, 340)
+activation_amplitude = 20
+is_fixed = true
+
+[node name="RestrictionZone" parent="." instance=ExtResource("4_0qepi")]
+position = Vector2(-2, 2)
+metadata/_edit_lock_ = true
+
+[node name="Amplifier" parent="." instance=ExtResource("5_fmg3e")]
+position = Vector2(865, 122)
+collision_layer = 3
+amplitude = 20.0
+
+[node name="Amplifier2" parent="." instance=ExtResource("5_fmg3e")]
+position = Vector2(357, 119)
+collision_layer = 3
+amplitude = 10.0

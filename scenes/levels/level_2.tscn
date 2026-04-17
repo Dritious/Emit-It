@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://2v5sxkcywhtp"]
+
+[ext_resource type="Script" uid="uid://c1ldhj35vwbbx" path="res://scripts/level_objects/level_manager.gd" id="1_j2425"]
+[ext_resource type="PackedScene" uid="uid://dt5sihl6yo6d4" path="res://scenes/game_objects/receiver.tscn" id="2_fiq81"]
+[ext_resource type="PackedScene" uid="uid://4lkei5bv24vm" path="res://scenes/game_objects/wave_source.tscn" id="3_l37oo"]
+[ext_resource type="PackedScene" uid="uid://dg0p0b38rekw6" path="res://scenes/game_objects/amplifier.tscn" id="4_qpwj6"]
+
+[sub_resource type="SystemFont" id="SystemFont_i8f3v"]
+font_names = PackedStringArray("Monospace")
+multichannel_signed_distance_field = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_fiq81"]
+font = SubResource("SystemFont_i8f3v")
+font_size = 25
+font_color = Color(0.776471, 0.984314, 0.976471, 1)
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_j2425")
+level_num = 2
+
+[node name="Receiver" parent="." instance=ExtResource("2_fiq81")]
+position = Vector2(932, 257)
+activation_amplitude = 40
+is_fixed = true
+
+[node name="WaveSource" parent="." instance=ExtResource("3_l37oo")]
+position = Vector2(122, 259)
+
+[node name="Amplifier" parent="." instance=ExtResource("4_qpwj6")]
+position = Vector2(526, 117)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 267.0
+offset_top = 576.0
+offset_right = 927.0
+offset_bottom = 628.0
+text = "Увеличте амплитуду волны с помощью Усилителя"
+label_settings = SubResource("LabelSettings_fiq81")
+horizontal_alignment = 1
+vertical_alignment = 1

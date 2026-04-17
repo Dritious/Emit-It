@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwju3qkh17yw7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5xqp"]
+size = Vector2(392, 648)
+
+[node name="RestrictionZone" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(201, 324)
+shape = SubResource("RectangleShape2D_m5xqp")

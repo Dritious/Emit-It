@@ -1,0 +1,92 @@
+[gd_scene load_steps=10 format=3 uid="uid://bhscs4wiavg77"]
+
+[ext_resource type="Script" uid="uid://c1ldhj35vwbbx" path="res://scripts/level_objects/level_manager.gd" id="1_hldbq"]
+[ext_resource type="PackedScene" uid="uid://dwju3qkh17yw7" path="res://scenes/game_objects/restriction_zone.tscn" id="1_laj7o"]
+[ext_resource type="PackedScene" uid="uid://4lkei5bv24vm" path="res://scenes/game_objects/wave_source.tscn" id="2_fi56y"]
+[ext_resource type="PackedScene" uid="uid://dg0p0b38rekw6" path="res://scenes/game_objects/amplifier.tscn" id="3_hldbq"]
+[ext_resource type="PackedScene" uid="uid://dt5sihl6yo6d4" path="res://scenes/game_objects/receiver.tscn" id="4_fsnos"]
+[ext_resource type="Script" uid="uid://pnk8ffsck2s2" path="res://scripts/game_objects/filter_zone.gd" id="5_fi56y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hldbq"]
+size = Vector2(244, 113)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fsnos"]
+size = Vector2(249, 176.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxx4w"]
+size = Vector2(256, 198.5)
+
+[node name="Level5" type="Node2D"]
+script = ExtResource("1_hldbq")
+level_num = 5
+
+[node name="RestrictionZone" parent="." instance=ExtResource("1_laj7o")]
+
+[node name="WaveSource" parent="." instance=ExtResource("2_fi56y")]
+position = Vector2(180, 191)
+amplitude = 30.0
+
+[node name="WaveSource2" parent="." instance=ExtResource("2_fi56y")]
+position = Vector2(177, 505)
+amplitude = 30.0
+
+[node name="Amplifier" parent="." instance=ExtResource("3_hldbq")]
+position = Vector2(825, 73)
+amplitude = 50.0
+
+[node name="Amplifier2" parent="." instance=ExtResource("3_hldbq")]
+position = Vector2(806, 571)
+amplitude = 30.0
+
+[node name="Amplifier3" parent="." instance=ExtResource("3_hldbq")]
+position = Vector2(377, 65)
+amplitude = 10.0
+
+[node name="Receiver" parent="." instance=ExtResource("4_fsnos")]
+position = Vector2(1010, 505)
+activation_amplitude = 50
+
+[node name="Receiver2" parent="." instance=ExtResource("4_fsnos")]
+position = Vector2(1007, 168)
+activation_amplitude = 30
+
+[node name="Walls" type="Node" parent="."]
+
+[node name="FilterZone" type="Area2D" parent="Walls" groups=["filter_zone"]]
+position = Vector2(625, 344)
+collision_layer = 2
+script = ExtResource("5_fi56y")
+threshold = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/FilterZone"]
+position = Vector2(-28, -135)
+shape = SubResource("RectangleShape2D_hldbq")
+
+[node name="Wall1" type="StaticBody2D" parent="Walls"]
+collision_layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall1"]
+offset_left = 472.0
+offset_right = 720.0
+offset_bottom = 176.0
+mouse_filter = 2
+color = Color(0.529412, 0.101961, 0.180392, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall1"]
+position = Vector2(596.5, 87.625)
+shape = SubResource("RectangleShape2D_fsnos")
+
+[node name="Wall2" type="StaticBody2D" parent="Walls"]
+collision_layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall2"]
+offset_left = 472.0
+offset_top = 208.0
+offset_right = 728.0
+offset_bottom = 407.0
+mouse_filter = 2
+color = Color(0.529412, 0.101961, 0.180392, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2"]
+position = Vector2(600, 307.25)
+shape = SubResource("RectangleShape2D_mxx4w")
