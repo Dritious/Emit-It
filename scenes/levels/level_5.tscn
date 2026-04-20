@@ -20,15 +20,15 @@ size = Vector2(256, 198.5)
 script = ExtResource("1_hldbq")
 level_num = 5
 
-[node name="RestrictionZone" parent="." instance=ExtResource("1_laj7o")]
-
-[node name="WaveSource" parent="." instance=ExtResource("2_fi56y")]
+[node name="WaveSource" parent="." node_paths=PackedStringArray("restriction_area") instance=ExtResource("2_fi56y")]
 position = Vector2(180, 191)
 amplitude = 30.0
+restriction_area = NodePath("../RestrictionZones/RestrictionZone")
 
-[node name="WaveSource2" parent="." instance=ExtResource("2_fi56y")]
+[node name="WaveSource2" parent="." node_paths=PackedStringArray("restriction_area") instance=ExtResource("2_fi56y")]
 position = Vector2(177, 505)
 amplitude = 30.0
+restriction_area = NodePath("../RestrictionZones/RestrictionZone")
 
 [node name="Amplifier" parent="." instance=ExtResource("3_hldbq")]
 position = Vector2(825, 73)
@@ -45,10 +45,12 @@ amplitude = 10.0
 [node name="Receiver" parent="." instance=ExtResource("4_fsnos")]
 position = Vector2(1010, 505)
 activation_amplitude = 50
+is_fixed = true
 
 [node name="Receiver2" parent="." instance=ExtResource("4_fsnos")]
 position = Vector2(1007, 168)
 activation_amplitude = 30
+is_fixed = true
 
 [node name="Walls" type="Node" parent="."]
 
@@ -63,6 +65,7 @@ position = Vector2(-28, -135)
 shape = SubResource("RectangleShape2D_hldbq")
 
 [node name="Wall1" type="StaticBody2D" parent="Walls"]
+z_index = -10
 collision_layer = 2
 
 [node name="ColorRect" type="ColorRect" parent="Walls/Wall1"]
@@ -77,6 +80,7 @@ position = Vector2(596.5, 87.625)
 shape = SubResource("RectangleShape2D_fsnos")
 
 [node name="Wall2" type="StaticBody2D" parent="Walls"]
+z_index = -10
 collision_layer = 2
 
 [node name="ColorRect" type="ColorRect" parent="Walls/Wall2"]
@@ -90,3 +94,7 @@ color = Color(0.529412, 0.101961, 0.180392, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2"]
 position = Vector2(600, 307.25)
 shape = SubResource("RectangleShape2D_mxx4w")
+
+[node name="RestrictionZones" type="Node" parent="."]
+
+[node name="RestrictionZone" parent="RestrictionZones" instance=ExtResource("1_laj7o")]

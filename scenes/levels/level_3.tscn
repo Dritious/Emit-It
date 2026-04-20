@@ -54,6 +54,7 @@ position = Vector2(-25.5, -23.5)
 shape = SubResource("RectangleShape2D_44gv1")
 
 [node name="Wall1" type="StaticBody2D" parent="Walls"]
+z_index = -10
 collision_layer = 2
 input_pickable = true
 
@@ -70,6 +71,7 @@ position = Vector2(604, 154.25)
 shape = SubResource("RectangleShape2D_ftfob")
 
 [node name="Wall2" type="StaticBody2D" parent="Walls"]
+z_index = -10
 collision_layer = 2
 input_pickable = true
 

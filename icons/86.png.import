@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch4qnfy24ac2a"
-path="res://.godot/imported/prisma-orm.jpg-870c303e980692739b65f7e4397c111a.ctex"
+uid="uid://dqumamm0rdbkq"
+path="res://.godot/imported/86.png-bbcfd758d3202a7502e4ca253ccc85fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://prisma-orm.jpg"
-dest_files=["res://.godot/imported/prisma-orm.jpg-870c303e980692739b65f7e4397c111a.ctex"]
+source_file="res://icons/86.png"
+dest_files=["res://.godot/imported/86.png-bbcfd758d3202a7502e4ca253ccc85fd.ctex"]
 
 [params]
 

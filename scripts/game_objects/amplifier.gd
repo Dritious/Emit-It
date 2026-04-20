@@ -24,9 +24,11 @@ var curr_ray_draw_delay: float = 0.0
 func hit(wave_source) -> void:
 	time=wave_source.time
 	has_input_signal = true
+	#is_fixed = true
 	curr_delay = input_delay
 
 func _ready() -> void:
+	z_index=10
 	label.text = str(int(amplitude))
 	line.z_index = -100
 	ray.enabled = true
@@ -41,6 +43,7 @@ func _physics_process(delta):
 		_draw_wave()
 		_ray_check()
 	else:
+		#is_fixed=false
 		line.points = []
 
 func _ray_check():
